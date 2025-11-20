@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: '50'
+      minimum-idle: '10'
+    url: jdbc:postgresql://localhost:5432/warehouse_shop
+    type: com.zaxxer.hikari.HikariDataSource
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: 'true'
+    hibernate:
+      ddl-auto: create-drop
+  application:
+    name: test-spring-warehouseshop
+  jackson:
+    time-zone: Asia/Jakarta
+logging:
+  level:
+    org:
+      hibernate:
+        sql: debug
+

@@ -1,0 +1,88 @@
+### Create Variant (Negative – invalid attributes)
+POST http://localhost:8080/api/variants
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "name": "Bad Variant",
+  "sku": "BAD-VAR-01",
+  "price": 500000,
+  "attributes": {
+    "weight": null
+  }
+}
+
+### Create Variant (Positive)
+POST http://localhost:8080/api/variants
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "name": "Running Shoes Black 41",
+  "sku": "SHOES-BLK-41",
+  "price": 850000,
+  "attributes": {
+    "size": "41",
+    "color": "WHITE"
+  }
+}
+
+
+### Find all Variants
+GET http://localhost:8080/api/variants
+Accept: application/json
+
+
+### Get Variant by ID (Negative – Not Found)
+GET http://localhost:8080/api/variants/999
+Accept: application/json
+
+### Get Variant by ID (Positive)
+GET http://localhost:8080/api/variants/1
+Accept: application/json
+
+
+### List Variants by Item ID (Negative – item not found)
+GET http://localhost:8080/api/variants/item/999
+Accept: application/json
+
+### List Variants by Item ID (Positive)
+GET http://localhost:8080/api/variants/item/1
+Accept: application/json
+
+### Update Variant (Negative – mismatched item)
+PUT http://localhost:8080/api/variants/1
+Content-Type: application/json
+
+{
+  "itemId": 99,
+  "name": "Invalid Update",
+  "sku": "INVALID-1",
+  "price": 100000,
+  "attributes": {
+    "size": "40"
+  }
+}
+
+### Update Variant (Positive)
+PUT http://localhost:8080/api/variants/1
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "name": "Running Shoes Black 42 - Updated",
+  "sku": "SHOES-BLK-42-NEW",
+  "price": 900000,
+  "attributes": {
+    "size": "42",
+    "color": "BLACK"
+  }
+}
+
+### Delete Variant (Negative – Not Found)
+DELETE http://localhost:8080/api/variants/999
+Accept: application/json
+
+### Delete Variant (Positive)
+DELETE http://localhost:8080/api/variants/1
+Accept: application/json

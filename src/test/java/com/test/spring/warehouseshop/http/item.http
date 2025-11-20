@@ -1,0 +1,79 @@
+### Create Item (Negative - Missing attributesDefinition)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+Accept: application/json
+
+{
+"name": "Broken Item"
+}
+
+### Create Item (Negative - Empty name)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "",
+  "attributesDefinition": {
+    "color": ["RED", "BLUE"]
+  }
+}
+
+### Create Item (Positive)
+POST http://localhost:8080/api/items
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Running Shoes",
+  "description": "Lightweight shoes for speed session",
+  "attributesDefinition": {
+    "size": ["40", "41", "42", "43"],
+    "color": ["BLACK", "WHITE", "BLUE"]
+  }
+}
+
+### Get Item by ID (Negative - Not Found)
+GET http://localhost:8080/api/items/999
+Accept: application/json
+
+### Get Item by ID (Positive)
+GET http://localhost:8080/api/items/1
+Accept: application/json
+
+### Find all Items
+GET http://localhost:8080/api/items
+Accept: application/json
+
+### Update Item (Negative – Invalid attribute type)
+PUT http://localhost:8080/api/items/1
+Content-Type: application/json
+
+{
+  "name": "Invalid Item",
+  "attributesDefinition": {
+    "size": null
+  }
+}
+
+### Update Item (Positive)
+PUT http://localhost:8080/api/items/1
+Content-Type: application/json
+
+{
+  "name": "Running Shoes Updated",
+  "description": "Updated attributes",
+  "attributesDefinition": {
+    "size": ["41", "42", "43", "44"],
+    "color": ["BLACK", "WHITE"]
+  }
+}
+
+### Delete Item (Negative – Not Found)
+DELETE http://localhost:8080/api/items/999
+Accept: application/json
+
+### Delete Item (Positive)
+DELETE http://localhost:8080/api/items/1
+Accept: application/json
+

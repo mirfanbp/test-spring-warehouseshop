@@ -1,0 +1,48 @@
+### Increase Stock (Negative – qty ≤ 0)
+POST http://localhost:8080/api/stocks/1/increase
+Content-Type: application/json
+
+{
+  "qty": 0
+}
+
+### Increase Stock (Negative – variant not found)
+POST http://localhost:8080/api/stocks/999/increase
+Content-Type: application/json
+
+{
+  "qty": 10
+}
+
+### Increase Stock (Positive)
+POST http://localhost:8080/api/stocks/1/increase
+Content-Type: application/json
+Accept: application/json
+
+{
+  "qty": 20
+}
+
+### Update Stock (Negative – new qty < reserved)
+PUT http://localhost:8080/api/stocks/1
+Content-Type: application/json
+
+{
+  "qty": 1
+}
+
+### Update Stock (Positive)
+PUT http://localhost:8080/api/stocks/2
+Content-Type: application/json
+Accept: application/json
+
+{
+  "qty": 100
+}
+
+
+### Get Stock Detail (Negative – Not Found)
+GET http://localhost:8080/api/stocks/999
+
+### Get Stock Detail (Positive)
+GET http://localhost:8080/api/stocks/2

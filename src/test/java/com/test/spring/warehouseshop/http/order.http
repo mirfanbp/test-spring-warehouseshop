@@ -1,0 +1,62 @@
+### Create Order (Negative – Out of Stock)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "variantId": 1,
+      "qty": 9999
+    }
+  ]
+}
+
+### Create Order (Negative – variant not found)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "variantId": 999,
+      "qty": 1
+    }
+  ]
+}
+
+### Create Order (Positive)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "variantId": 1,
+      "qty": 2
+    },
+    {
+      "variantId": 2,
+      "qty": 2
+    }
+  ]
+}
+
+### List All Orders
+GET http://localhost:8080/api/orders
+Accept: application/json
+
+### Get Order by Id (Negative – Not Found)
+GET http://localhost:8080/api/orders/999
+Accept: application/json
+
+### Get Order by Id (Positive)
+GET http://localhost:8080/api/orders/1
+Accept: application/json
+
+### Cancel Order (Positive)
+DELETE http://localhost:8080/api/orders/1
+Accept: application/json
+
+### Cancel Order (Negative – Already cancelled)
+DELETE http://localhost:8080/api/orders/1
+Accept: application/json
